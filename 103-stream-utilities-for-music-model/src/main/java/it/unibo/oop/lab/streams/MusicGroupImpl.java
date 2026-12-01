@@ -127,6 +127,7 @@ public final class MusicGroupImpl implements MusicGroup {
             });
             if (albumDuration[0] > duration[0]) {
                 longestAlbum.add(0, albumOp);
+                duration[0] = albumDuration[0];
             }
         });
         return longestAlbum.getFirst();
