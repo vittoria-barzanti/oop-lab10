@@ -68,12 +68,12 @@ public final class LambdaUtilities {
          */
         //prima optional list
         final List<Optional<T>> olist = new ArrayList<>();
-        list.forEach(el -> olist.add(Optional.ofNullable(el)));
+        list.forEach(el -> olist.add(Optional.ofNullable(el).filter(pre)));
         //seconda optional list
-        final List<Optional<T>> olist2 = new ArrayList<>();
-        olist.forEach(el -> olist2.add(el.filter(pre)));
+        //final List<Optional<T>> olist2 = new ArrayList<>();
+        //olist.forEach(el -> olist2.add(el.filter(pre)));
         //return emptyList();
-        return olist2;
+        return olist;
     }
 
     /**
@@ -96,18 +96,13 @@ public final class LambdaUtilities {
          */
         final Map<R, Set<T>> hashMap = new HashMap<>();
         list.forEach(el -> {
-            final R elKey = op.apply(el);
             //elSet is the set that contains only el, for working with the map
             final Set<T> elSet = new TreeSet<>();
             elSet.add(el);
-            if (hashMap.containsKey(elKey)) {
-                hashMap.merge(elKey, elSet, (exSet, newSet) -> {
+            hashMap.merge(op.apply(el), elSet, (exSet, newSet) -> {
                     exSet.addAll(newSet);
                     return exSet;
-                });
-            } else {
-                hashMap.put(elKey, elSet);
-            }
+            });
         });
         return hashMap;
     }
@@ -144,6 +139,7 @@ public final class LambdaUtilities {
             }
         }
         return map2;
+        //creare una lista dove controllare se nella mappan iniziale cera il valore opzionale allora lo prendevamo, sennò default orElseGet
     }
 
     /**
